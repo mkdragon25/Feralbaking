@@ -4,7 +4,7 @@
 <title>Feral Baking Co.</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Order fresh sourdough bread, rolls and bagels from Feral Baking Co.">
+<meta name="description" content="Order fresh sourdough bread, bagels and sweets from Feral Baking Co.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Young+Serif&display=swap">
 <style>
 body { margin: 0; }
@@ -50,11 +50,6 @@ header { text-align: center; display: flex; flex-direction: column; align-items:
 .logo { width: 190px; height: auto; mix-blend-mode: multiply; }
 h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 0; text-wrap: balance; line-height: 1.15; }
 .lede { margin: 0; max-width: 46ch; color: var(--ink-soft); text-wrap: balance; }
-.setup {
-  margin: 22px 0 0; padding: 12px 16px; border-radius: 14px;
-  background: #fff4cf; border: 1px dashed var(--gold); font-size: 0.9rem;
-}
-.setup strong { color: var(--terracotta-dark); }
 h2 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 36px 0 4px; }
 .sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.95rem; }
 .multi {
@@ -102,6 +97,19 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 1.5rem; margin: 3
 .policies { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); font-size: 0.95rem; }
 footer { margin-top: 36px; text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.nav a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fffaf0; color: var(--ink); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+.nav a:hover { border-color: var(--terracotta); color: var(--terracotta-dark); }
+.nav a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.group { scroll-margin-top: 16px; }
+.group small { display: block; font-family: var(--body); font-size: 0.88rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+.item .thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 4px; }
+.itemsub { margin: 2px 0 0; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sage); font-weight: 700; }
+.btn[aria-disabled="true"] { background: #cdbfa9; cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { background: #cdbfa9; }
+.decmenu { display: block; max-width: 520px; margin: 0 auto; }
+.decmenu img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(120, 80, 40, 0.18); }
+.decnote { text-align: center; font-size: 0.85rem; color: var(--ink-soft); margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -112,11 +120,10 @@ footer { margin-top: 36px; text-align: center; font-size: 0.85rem; color: var(--
     <p class="lede">Small-batch bread and sweets, baked to order. Pick what you want and pay securely with Stripe.</p>
   </header>
 
-  <p class="setup" id="setup" hidden><strong>Setup mode.</strong> Some items are not connected to Stripe yet. This message disappears once every item has a link.</p>
-
   <div class="facts">
-    <div><b>Preorder only</b><span>Order by Wednesday at 6PM for the upcoming bake.</span></div>
-    <div><b>Pickup</b><span>Saturdays, 9AM to noon, at our North Phoenix location.</span></div>
+    <div><b>Preorder only</b><span>Your order is ready 48 hours after we confirm it.</span></div>
+    <div><b>Pickup</b><span>From a centralized location. We send the location when your order is ready.</span></div>
+    <div><b>Arizona orders only</b><span>See the pickup disclosure below.</span></div>
   </div>
 
   <h2>Before you order</h2>
@@ -130,7 +137,17 @@ footer { margin-top: 36px; text-align: center; font-size: 0.85rem; color: var(--
       <b>Home kitchen disclosure</b>
       <p>This product was produced in a home kitchen that may come in contact with common food allergens and pet allergens and is not subject to public health inspection. Please review each product's ingredient list before ordering. Our products may contain or come into contact with common allergens. If you have a food allergy or dietary restriction, please contact us before placing an order. We cannot guarantee an allergen-free environment.</p>
     </div>
+    <div class="note">
+      <b>Arizona orders only</b>
+      <p>We only fill orders in Arizona. Because of temperature control restrictions, you are responsible for being able to pick up your order.</p>
+    </div>
   </div>
+
+  <h2>December menu</h2>
+  <p class="sub">Tap the menu to open it full size.</p>
+  <a class="decmenu" href="december-menu.jpg" target="_blank" rel="noopener">
+    <img src="december-menu.jpg" alt="Feral Baking December menu, with the full list of bagels, breads, rolls, sweets, Little Monsters treats, holiday pies and the December Feral Feast, with prices.">
+  </a>
 
   <h2>The menu</h2>
   <p class="sub">Choose from our standard menu or see what's causing trouble on our rotating specialty menu. Specialty items are offered in limited batches and may not be available every week. Press Order on any bake to choose your quantity and pay on Stripe's secure page.</p>
@@ -138,22 +155,20 @@ footer { margin-top: 36px; text-align: center; font-size: 0.85rem; color: var(--
     <div><b>Want more than one bake?</b><span>Use the multi-item order link to put several bakes in one order.</span></div>
     <a class="btn" href="https://buy.stripe.com/eVq3cn1T40jf00sg7uffy0d" target="_blank" rel="noopener">Order multiple</a>
   </div>
-  <h3 class="group">Breads &amp; Rolls</h3>
-  <div class="menu" id="menu-bread"></div>
-  <h3 class="group">Bagels</h3>
-  <div class="menu" id="menu-bagel"></div>
+  <nav class="nav" id="nav" aria-label="Menu sections"></nav>
+  <div id="sections"></div>
 
   <h2>How ordering works</h2>
   <ol class="steps">
     <li class="step"><b>Browse the menu</b><span>Choose from our standard menu or see what's causing trouble on our rotating specialty menu. Specialty items are offered in limited batches and may not be available every week.</span></li>
-    <li class="step"><b>Place your preorder</b><span>All orders are preorder-only. Select your products and quantities, then complete checkout through our secure online payment system. Orders must be placed by Wednesdays at 6PM for the upcoming bake.</span></li>
+    <li class="step"><b>Place your preorder</b><span>All orders are preorder-only. Select your products and quantities, then complete checkout through our secure online payment system. Your order is ready 48 hours after we confirm it.</span></li>
     <li class="step"><b>Watch for confirmation</b><span>Once your order is submitted and payment is complete, you'll receive an order confirmation. We'll send a separate notification when your order is ready for pickup.</span></li>
-    <li class="step"><b>Pick up your goodies</b><span>Orders must be picked up at our North Phoenix location on Saturdays from 9AM to noon. Your pickup instructions and location will be provided in your order confirmation or ready-for-pickup notification. Please plan to collect your order within the designated pickup window.</span></li>
+    <li class="step"><b>Pick up your goodies</b><span>Orders are picked up from a centralized location. The location and your pickup instructions are provided when we confirm that your order is ready.</span></li>
   </ol>
 
   <h3 class="group">Pickup policies</h3>
   <ul class="policies">
-    <li>Orders must be picked up at our North Phoenix location.</li>
+    <li>Arizona orders only. Because of temperature control restrictions, you are responsible for being able to pick up your order.</li>
     <li>Orders are made fresh to fulfill scheduled preorders.</li>
     <li>Please double-check your order and pickup details before submitting payment.</li>
     <li>If you need to make a change or have a question, contact us as soon as possible.</li>
@@ -164,58 +179,469 @@ footer { margin-top: 36px; text-align: center; font-size: 0.85rem; color: var(--
 
 <script>
 /* ---- EDIT THIS PART ----
-   Each item needs a name, a group ("bread" or "bagel") and a Stripe Payment Link. Optional: desc (a short description)
-   and price (a number, shown on the page only; Stripe charges whatever is set in Stripe). */
-var STRIPE_LINKS = [
-  { name: "The Original Feral", group: "bread", desc: "Our original, naturally fermented sourdough. Simple, crusty, tangy, and unapologetically feral.", link: "https://buy.stripe.com/bJe3cneFQ1njfZqbReffy0c" },
-  { name: "Jalapeno Business", group: "bread", desc: "Classic sourdough with jalapeño juice, jalapeños, and plenty of cheddar. Tangy, cheesy, spicy, and just the right amount of trouble.", link: "https://buy.stripe.com/cNi3cn0P00jf9B2aNaffy0b" },
-  { name: "Choc Full of Problems", group: "bread", desc: "A rich chocolate sourdough loaf loaded with chocolate chips. Because apparently, regular bread wasn't dramatic enough.", link: "https://buy.stripe.com/28E7sD55g2rnaF62gEffy0a" },
-  { name: "Daily Bread", group: "bread", desc: "Soft, sliceable homemade sourdough bread for sandwiches, toast, and all your other acts of delicious domestic rebellion.", link: "https://buy.stripe.com/aFa4gr2X8gid4gI4oMffy09" },
-  { name: "Berry Bad Decisions", group: "bagel", desc: "Sweet, tangy, creamy, and a little unhinged. A 6-pack of our deliciously unhinged gourmet bagels, with inclusions of blueberry, lemon curd, and blueberry-vanilla goat cheese. Level up your bagel game.", link: "https://buy.stripe.com/9B6aEPapA2rncNe2gEffy07" },
-  { name: "The Usual Suspects", group: "bagel", desc: "6 of our standard bagels: plain, sesame, everything, blueberry, cinnamon raisin. A lineup of classic bagel favorites, ready to cause a little breakfast trouble.", link: "https://buy.stripe.com/4gM00bcxI6HDeVm1cAffy06" },
-  { name: "Cereal Killer", group: "bagel", desc: "Our monthly cereal offering. Six of our delicious sourdough bagels with favorite cereal toppings. A delight for your inner child (and actual children too).", link: "https://buy.stripe.com/fZuaEP8hsaXT8wY4oMffy05" },
-  { name: "The Nutty Professor", group: "bread", desc: "We take our Original Feral in all its glory, with inclusions of craisins and walnuts. A perfect slice for breakfast, or midday snack.", link: "https://buy.stripe.com/14AeV57do6HD3cE4oMffy04" },
-  { name: "Jalapeno Menaces", group: "bagel", desc: "6 spicy bagel buddies, filled with freshly diced jalapeno and a generous amount of cream cheese folded in.", link: "https://buy.stripe.com/8x200bdBM4zv6oQ8F2ffy03" },
-  { name: "The Flavor Goblin", group: "bagel", desc: "Our take on the everything bagel. 6 of our sourdough bagels with a generous helping of everything bagel seasoning.", link: "https://buy.stripe.com/aFafZ9btEaXT4gIg7uffy02" },
-  { name: "Cinna-maniac", group: "bread", desc: "This boule brings our strong sourdough flavor and elevates it with a tasty cinnamon sugar inclusion throughout. Life's too short, you deserve something sweet.", link: "https://buy.stripe.com/5kQ6oz2X81njcNe1cAffy01" },
-  { name: "Unbirthday Behavior", group: "bread", desc: "A little whimsical, a little rebellious, and perfect for a sweet loaf that doesn't need an excuse to celebrate. Inclusions of white chocolate and rainbow sprinkles. Each loaf tells us what she needs, and then we add a little extra.", link: "https://buy.stripe.com/14AcMX9lw0jf28AaNaffy00" },
-  { name: "Buns of Anarchy", group: "bread", desc: "Soft, fluffy dinner rolls ready to cause a little delicious chaos at the dinner table. Comes in a pack of 6 sizable rolls.", link: "https://buy.stripe.com/00wbITdBM5DzfZqf3qffy08" }
+   name, sub (short label), group, desc, price (a number, shown on the page only; Stripe charges what is set in Stripe),
+   link (Stripe Payment Link), and optionally img (a photo file in the same folder as this page). */
+var GROUPS = [["bread", "Breads & Rolls", "Everyday breads, specialty loaves and rolls."], ["bagel", "Bagels", "Sourdough bagels, sold in quantities of 6."], ["sweets", "Feral Sweets", "Cookies, brownies, bars and more."], ["quest", "Questionable Decisions", "Extra-indulgent specialty desserts."], ["monster", "Little Monsters", "Mini treats and kid-friendly goodies."], ["pie", "Holiday Pies", "Made with a sourdough pie crust. Any 2 pies for $43, or all 3 for $65."], ["feast", "The Feral Feast", "December special: artisan sourdough focaccia."]];
+var ITEMS = [
+ {
+  "name": "The Original Feral",
+  "sub": "Plain sourdough",
+  "group": "bread",
+  "desc": "Our original, naturally fermented sourdough. Simple, crusty, tangy, and unapologetically feral.",
+  "price": 11,
+  "link": "https://buy.stripe.com/bJe3cneFQ1njfZqbReffy0c"
+ },
+ {
+  "name": "Jalapeno Business",
+  "sub": "Jalapeño cheddar",
+  "group": "bread",
+  "desc": "Classic sourdough with jalapeño juice, jalapeños, and plenty of cheddar. Tangy, cheesy, spicy, and just the right amount of trouble.",
+  "price": 13,
+  "link": "https://buy.stripe.com/cNi3cn0P00jf9B2aNaffy0b"
+ },
+ {
+  "name": "Choc Full of Problems",
+  "sub": "Chocolate chip sourdough",
+  "group": "bread",
+  "desc": "A rich chocolate sourdough loaf loaded with chocolate chips. Because apparently, regular bread wasn't dramatic enough.",
+  "price": 13,
+  "link": "https://buy.stripe.com/28E7sD55g2rnaF62gEffy0a"
+ },
+ {
+  "name": "Daily Bread",
+  "sub": "Sandwich loaf",
+  "group": "bread",
+  "desc": "Soft, sliceable homemade sourdough bread for sandwiches, toast, and all your other acts of delicious domestic rebellion.",
+  "price": null,
+  "link": "https://buy.stripe.com/aFa4gr2X8gid4gI4oMffy09"
+ },
+ {
+  "name": "The Nutty Professor",
+  "sub": "Cranberry walnut",
+  "group": "bread",
+  "desc": "We take our Original Feral in all its glory, with inclusions of craisins and walnuts. A perfect slice for breakfast, or midday snack.",
+  "price": 13,
+  "link": "https://buy.stripe.com/14AeV57do6HD3cE4oMffy04"
+ },
+ {
+  "name": "Sugar Rush",
+  "sub": "Cinnamon sugar boule",
+  "group": "bread",
+  "desc": "This boule brings our strong sourdough flavor and elevates it with a tasty cinnamon sugar inclusion throughout. Life's too short, you deserve something sweet.",
+  "price": 13,
+  "link": "https://buy.stripe.com/5kQ6oz2X81njcNe1cAffy01"
+ },
+ {
+  "name": "Unbirthday Behavior",
+  "sub": "White chocolate & sprinkles",
+  "group": "bread",
+  "desc": "A little whimsical, a little rebellious, and perfect for a sweet loaf that doesn't need an excuse to celebrate. Inclusions of white chocolate and rainbow sprinkles. Each loaf tells us what she needs, and then we add a little extra.",
+  "price": 13,
+  "link": "https://buy.stripe.com/14AcMX9lw0jf28AaNaffy00",
+  "img": "unbirthday-behavior.jpg"
+ },
+ {
+  "name": "Crust Issues",
+  "sub": "Pepperoni & mozzarella boule",
+  "group": "bread",
+  "desc": "Some people have baggage. This loaf has pepperoni and cheese. Our savory sourdough boule is packed with slices of pepperoni and gooey mozzarella, baked into a golden, crusty loaf with all the pizza-night vibes and none of the delivery fees. Cheesy, savory, and dangerously snackable. Pairs well with marinara, questionable decisions, and absolutely no sharing. Because we all have Crust Issues.",
+  "price": 15,
+  "link": "https://buy.stripe.com/8x2eV52X8aXT4gI9J6ffy0e",
+  "img": "crust-issues.jpg"
+ },
+ {
+  "name": "FIGuring it Out",
+  "sub": "Fig & goat cheese boule",
+  "group": "bread",
+  "desc": "A little sweet, a little tangy, and a whole lot of fancy for a loaf of bread. This sourdough boule is studded with sweet, rich figs and tangy goat cheese, creating the perfect balance of fruity sweetness and creamy, savory goodness. With a golden, crusty exterior and a soft, chewy center, it's proof that sometimes we actually do have our lives together. Delicious on its own, paired with a little honey, or served up on your fanciest cheese board. One bite, and you'll have it all FIGured out.",
+  "price": 15,
+  "link": "https://buy.stripe.com/cNi4greFQ4zv6oQf3qffy0q"
+ },
+ {
+  "name": "Honey, I'm a Mess",
+  "sub": "Hot honey & Gouda boule",
+  "group": "bread",
+  "desc": "Sweet heat and cheesy chaos—what could possibly go wrong? This savory sourdough boule is loaded with smoky, melty Gouda and a drizzle of hot honey that brings just the right kick of sweetness and spice. Wrapped in a golden, crusty exterior with a soft, chewy center, every bite delivers a little sweet, a little heat, and a whole lot of trouble. Perfect alongside a bowl of soup, paired with your favorite charcuterie, or eaten straight from the loaf while pretending you have self-control.",
+  "price": 15,
+  "link": "https://buy.stripe.com/6oUeV5dBM5Dz14wf3qffy0r"
+ },
+ {
+  "name": "Olive My Problems",
+  "sub": "Greek olive & feta boule",
+  "group": "bread",
+  "desc": "Mediterranean flavor, zero interest in behaving. This savory sourdough boule is packed with briny Greek olives and tangy, creamy feta, bringing a bold, salty bite to every slice. With a golden, crusty exterior and a soft, chewy center, it's the perfect balance of rich, savory goodness and a little salty attitude. Delicious dipped in olive oil, paired with hummus, or served alongside your favorite Mediterranean-inspired meal. Because sometimes you just have to olive your problems behind.",
+  "price": 15,
+  "link": "https://buy.stripe.com/14A4gr69k8PL7sU4oMffy0s"
+ },
+ {
+  "name": "An Apple a Day",
+  "sub": "Caramel apple cheesecake boule",
+  "group": "bread",
+  "desc": "Forget the doctor. This is the kind of prescription we're actually interested in. This sweet sourdough boule is packed with caramel-kissed apples and rich cheesecake-inspired goodness, bringing all the cozy flavors of a caramel apple and a slice of cheesecake together in one dangerously delicious loaf. With a golden crust, soft chewy center, and sweet bursts of indulgence throughout, it's basically dessert disguised as bread. An apple a day? Make it this one.",
+  "price": 20,
+  "link": "https://buy.stripe.com/eVq8wH41c3vrfZq9J6ffy0t"
+ },
+ {
+  "name": "Vampire Repellent",
+  "sub": "Garlic herb & Parmesan boule",
+  "group": "bread",
+  "desc": "Keep the vampires away and bring on the carbs. This savory sourdough boule is loaded with aromatic garlic, fragrant herbs, and plenty of salty, nutty Parmesan. Baked into a golden, crusty loaf with a soft, chewy center, every slice is bursting with garlicky goodness and Italian-inspired flavor. Perfect for dipping in olive oil, dunking in soup, or pairing with pasta. Breath mints sold separately.",
+  "price": 13,
+  "link": "https://buy.stripe.com/14A4gr9lw1nj5kM9J6ffy0u"
+ },
+ {
+  "name": "Popper Problems",
+  "sub": "Jalapeño popper boule",
+  "group": "bread",
+  "desc": "Things are about to get a little cheesy. This savory sourdough boule brings all the flavor of your favorite jalapeño poppers, packed with spicy jalapeños, creamy cheese, and plenty of melty goodness in every bite. A golden, crusty exterior gives way to a soft, chewy center with just the right balance of heat, tang, and richness. Perfect alongside a bowl of chili, toasted with a little butter, or devoured straight from the loaf. We don't see a problem here.",
+  "price": 15,
+  "link": "https://buy.stripe.com/cNi3cncxI6HD8wYdZmffy0v"
+ },
+ {
+  "name": "Garlic Breath Club",
+  "sub": "Garlic Parmesan rolls, 6 per order",
+  "group": "bread",
+  "desc": "Membership has its privileges. These soft, fluffy rolls are loaded with savory garlic and salty Parmesan, then baked until golden and brushed with buttery, garlicky goodness. Pillowy on the inside, deliciously rich, and packed with enough garlic to make vampires—and anyone standing too close—think twice. Perfect alongside pasta, soup, or honestly just eaten straight from the pan. No breath mints. No regrets. Sold by the half-dozen (6 rolls)",
+  "price": 15,
+  "link": "https://buy.stripe.com/5kQ00b55g9TP5kM3kIffy0w"
+ },
+ {
+  "name": "Wrap It Up",
+  "sub": "Sourdough tortillas, 12 per order",
+  "group": "bread",
+  "desc": "Your dinner plans just got a little less complicated. These homemade sourdough tortillas are soft, tender, and perfectly flexible, with a subtle sourdough tang that brings a little extra flavor to every bite. Made for wrapping, folding, stuffing, and holding together whatever delicious chaos you throw their way. Tacos, quesadillas, burritos, or midnight fridge raids—these tortillas are ready for whatever you've got going on. Sold by the dozen (12 tortillas).",
+  "price": 10,
+  "link": "https://buy.stripe.com/bJe5kvfJUgidbJa7AYffy0x"
+ },
+ {
+  "name": "Buns of Anarchy",
+  "sub": "Dinner rolls, 6 per order",
+  "group": "bread",
+  "desc": "Soft, fluffy dinner rolls ready to cause a little delicious chaos at the dinner table. Comes in a pack of 6 sizable rolls.",
+  "price": 10,
+  "link": "https://buy.stripe.com/00wbITdBM5DzfZqf3qffy08"
+ },
+ {
+  "name": "Raisin Hell",
+  "sub": "Cinnamon raisin bagels",
+  "group": "bagel",
+  "desc": "Our sourdough bagel packed with sweet raisins and warm cinnamon, with just the right amount of chewy goodness. A little sweet, and definitely worth raising hell over. Quantity of 6 per order.",
+  "price": 12,
+  "link": "https://buy.stripe.com/8x23cneFQd616oQ3kIffy0g"
+ },
+ {
+  "name": "The Bare Minimum",
+  "sub": "Plain bagels",
+  "group": "bagel",
+  "desc": "No frills, no fuss, no unnecessary drama. Just a classic sourdough bagel with a golden, chewy crust and a soft, satisfying center. Sometimes doing the bare minimum is more than enough. Quantity of 6 per order.",
+  "price": 10,
+  "link": "https://buy.stripe.com/28E4grbtEgid8wY8F2ffy0f"
+ },
+ {
+  "name": "Berry Unsupervised",
+  "sub": "Blueberry bagels",
+  "group": "bagel",
+  "desc": "Who needs supervision when there's this much blueberry goodness? These sourdough bagels are bursting with juicy blueberries, with a soft, chewy center and that signature golden crust. Slightly sweet, perfectly satisfying, and loaded with berry-filled mischief. Best enjoyed toasted with a generous schmear of cream cheese and absolutely no adult supervision. Quantity of 6 per order.",
+  "price": 12,
+  "link": "https://buy.stripe.com/4gMdR141c8PLcNebReffy0m"
+ },
+ {
+  "name": "Seeds of Rebellion",
+  "sub": "Sesame seed bagels",
+  "group": "bagel",
+  "desc": "Playing it safe is overrated. These sourdough bagels are topped generously with nutty, toasted sesame seeds and baked to golden perfection. A satisfyingly chewy center, a golden crust, and just the right amount of crunch in every bite. Simple? Sure. Boring? Never.",
+  "price": 12,
+  "link": "https://buy.stripe.com/6oU00bfJU0jfaF65sQffy0n"
+ },
+ {
+  "name": "The Flavor Goblin",
+  "sub": "Everything bagels",
+  "group": "bagel",
+  "desc": "Our take on the everything bagel. 6 of our sourdough bagels with a generous helping of everything bagel seasoning.",
+  "price": 12,
+  "link": "https://buy.stripe.com/aFafZ9btEaXT4gIg7uffy02"
+ },
+ {
+  "name": "Jalapeno Menaces",
+  "sub": "Jalapeño popper bagels",
+  "group": "bagel",
+  "desc": "6 spicy bagel buddies, filled with freshly diced jalapeno and a generous amount of cream cheese folded in.",
+  "price": 15,
+  "link": "https://buy.stripe.com/8x200bdBM4zv6oQ8F2ffy03",
+  "img": "jalapeno-menaces.jpg"
+ },
+ {
+  "name": "Onion Edge",
+  "sub": "Caramelized onion & Gruyère bagels",
+  "group": "bagel",
+  "desc": "A little savory rebellion in every bite. These sourdough bagels are loaded with sweet, caramelized onions and nutty Gruyère cheese, creating the perfect balance of rich, savory goodness and irresistible cheesiness. Golden on the outside, chewy on the inside, and packed with enough flavor to push you right over the edge. Sold by the half-dozen (6 bagels).",
+  "price": 15,
+  "link": "https://buy.stripe.com/dRm00b69kc1X8wYf3qffy0o"
+ },
+ {
+  "name": "Root of All Evil",
+  "sub": "Carrot cake bagels",
+  "group": "bagel",
+  "desc": "Who says vegetables can't be a little dangerous? These sourdough bagels bring all the cozy goodness of carrot cake, with warm cinnamon, sweet carrots, and a hint of spice in every chewy bite. Packed with carrot-cake flavor and just the right amount of sweetness, they're basically dessert pretending to be breakfast. Toast one up, add a generous schmear of cream cheese, and embrace your questionable decisions. Sold by the half-dozen (6 bagels).",
+  "price": 15,
+  "link": "https://buy.stripe.com/7sY4gr41c2rn9B2aNaffy0p"
+ },
+ {
+  "name": "Berry Bad Decisions",
+  "sub": "Goat cheese & blueberry lemon bagels",
+  "group": "bagel",
+  "desc": "Sweet, tangy, creamy, and a little unhinged. A 6-pack of our deliciously unhinged gourmet bagels, with inclusions of blueberry, lemon curd, and blueberry-vanilla goat cheese. Level up your bagel game.",
+  "price": 18,
+  "link": "https://buy.stripe.com/9B6aEPapA2rncNe2gEffy07"
+ },
+ {
+  "name": "The Usual Suspects",
+  "sub": "Standard bagel assortment, 6",
+  "group": "bagel",
+  "desc": "6 of our standard bagels: plain, sesame, everything, blueberry, cinnamon raisin. A lineup of classic bagel favorites, ready to cause a little breakfast trouble.",
+  "price": 12,
+  "link": "https://buy.stripe.com/4gM00bcxI6HDeVm1cAffy06"
+ },
+ {
+  "name": "Roll Model",
+  "sub": "Cinnamon rolls, 6 per order",
+  "group": "sweets",
+  "desc": "Not to brag, but these rolls have their life together (unlike the rest of us). Soft, fluffy sourdough rolls swirled with buttery cinnamon-sugar goodness and finished with a generous layer of sweet, creamy icing. Warm, gooey, and dangerously easy to justify eating more than one. Honestly, they're setting the bar a little too high. Sold by the half-dozen (6 cinnamon rolls).",
+  "price": 21,
+  "link": "https://buy.stripe.com/6oUbIT55ggideVm5sQffy0i"
+ },
+ {
+  "name": "Brownie Points",
+  "sub": "Brownies, 6 per order",
+  "group": "sweets",
+  "desc": "A little sourdough, a lot of chocolate, and absolutely zero regrets. These classic brownies are rich, fudgy, and decadently chocolatey, with a subtle sourdough tang that gives them a little extra personality. Finished with that perfectly crackly top and gooey center, they're proof that sometimes questionable decisions are the best ones. Sold by the half-dozen (6 brownies).",
+  "price": 15,
+  "link": "https://buy.stripe.com/28E00b8hsc1XbJa3kIffy0l"
+ },
+ {
+  "name": "Chip Happens",
+  "sub": "Chocolate chip cookies, 6 per order",
+  "group": "sweets",
+  "desc": "When life gives you problems, add chocolate chips. These sourdough chocolate chip cookies are soft, chewy, golden-edged, and loaded with generous pockets of melty chocolate. A little sourdough tang, a whole lot of buttery goodness, and just enough sweetness to make your problems seem temporarily manageable. Because sometimes the best way to handle life is one cookie at a time. Sold by the half-dozen (6 cookies).",
+  "price": 15,
+  "link": "https://buy.stripe.com/dRmcMXdBM7LHdRidZmffy0j"
+ },
+ {
+  "name": "Twisted Behavior",
+  "sub": "Pretzel bites, 12 per order",
+  "group": "sweets",
+  "desc": "We're not saying you have a problem, but one bite probably won't be enough. These soft, chewy sourdough pretzel bites are baked to golden perfection with that classic pretzel flavor and a satisfyingly chewy center. Finished with a sprinkle of coarse salt, they're dangerously snackable and practically begging to be dunked in your favorite cheese sauce or mustard. Perfect for sharing, snacking, or pretending you didn't just eat the whole dozen. Sold by the dozen (12 pretzel bites).",
+  "price": 8,
+  "link": "https://buy.stripe.com/00wfZ90P0ea53cE6wUffy0y"
+ },
+ {
+  "name": "Puff Daddy",
+  "sub": "Churro popovers, 6 per order",
+  "group": "sweets",
+  "desc": "Big puff energy, zero chill. These light, airy sourdough popovers get the churro treatment with a generous coating of buttery cinnamon sugar. Crispy on the outside, soft and fluffy on the inside, and packed with all the warm, sweet goodness of your favorite fairground churro. They're basically churros that went to finishing school—and they're not here to behave. Best enjoyed warm, preferably before anyone else finds them. Sold by the half-dozen (6 popovers).",
+  "price": 15,
+  "link": "https://buy.stripe.com/cNi4gr0P08PLcNe3kIffy0z"
+ },
+ {
+  "name": "Box of Bad Decisions",
+  "sub": "Assorted treats, 6 per box",
+  "group": "sweets",
+  "desc": "Go ahead. Make questionable choices. We won't judge. A little bit of everything you probably shouldn't eat all at once (but absolutely will). Packed with a rotating assortment of FBC's favorite sweet treats, this box is loaded with homemade goodies, chocolatey indulgences, and enough sugar to make your willpower file a formal complaint. Perfect for sharing… if you're into that sort of thing. Assortment varies based on the week's offerings. Includes 6 treats. Limited quantities available.",
+  "price": 22,
+  "link": "https://buy.stripe.com/fZu9AL9lw0jf14wf3qffy0h"
+ },
+ {
+  "name": "Citrus Got Real",
+  "sub": "Blueberry-orange cakes",
+  "group": "quest",
+  "desc": "Things are about to get zestier. These sweet sourdough cakes bring together juicy blueberries and bright, fresh orange flavor for a delicious little twist on a classic combination. Moist, tender, and bursting with fruity goodness, they balance the sweetness of blueberries with a sunny citrus kick and a subtle sourdough tang. Perfect for breakfast, dessert, or pretending cake is a perfectly reasonable snack at any hour. Because sometimes life just needs a little zest.",
+  "price": 10,
+  "link": "https://buy.stripe.com/7sY14f8hs8PLcNecViffy0A"
+ },
+ {
+  "name": "Danish the Consequences",
+  "sub": "Caramel apple Danish buns, 4 per order",
+  "group": "quest",
+  "desc": "Some decisions are worth making twice. These irresistible Danish buns are made with soft, tender sourdough pastry wrapped around a sweet caramel apple filling, bringing all the cozy flavors of a classic caramel apple into every buttery bite. Baked until golden and finished with a sweet drizzle, they're flaky, gooey, and just messy enough to be worth it. Best enjoyed warm, with plenty of napkins and absolutely no regrets. Sold in quantities of 4 Danish buns.",
+  "price": 20,
+  "link": null
+ },
+ {
+  "name": "Cookie Monsters",
+  "sub": "Mini chocolate chip cookies, 12",
+  "group": "monster",
+  "desc": "Big cookie energy in a little monster-sized package! These mini sourdough chocolate chip cookies are soft, chewy, and loaded with sweet, melty chocolate chips. Perfectly sized for little hands, snack attacks, lunchboxes, and tiny humans with enormous appetites. Don't let their size fool you—these little monsters are known to disappear quickly. Grown-ups are absolutely allowed to join the chaos, too. Sold by the dozen (12 mini cookies).",
+  "price": 10,
+  "link": "https://buy.stripe.com/6oUfZ91T49TP28A5sQffy0C"
+ },
+ {
+  "name": "Sprinkle Gremlins",
+  "sub": "Mini sprinkle sugar cookies, 12",
+  "group": "monster",
+  "desc": "Small cookies. Big chaos. These mini sugar cookies are soft, buttery, and packed with colorful sprinkles in every bite. Sweet, cheerful, and just the right size for little hands, they're perfect for lunchboxes, party treats, or satisfying a tiny sweet tooth. No special occasion required—these little troublemakers bring their own celebration wherever they go. Warning: may cause spontaneous sprinkle-related happiness. Sold by the dozen (12 mini cookies).",
+  "price": 10,
+  "link": "https://buy.stripe.com/fZu3cn7do9TPcNe3kIffy0D"
+ },
+ {
+  "name": "Brownie Brats",
+  "sub": "Brownie bites, 12",
+  "group": "monster",
+  "desc": "All the chocolatey goodness of our Brownie Points, just with a little less attitude and a much smaller package. These bite-sized sourdough brownies are rich, fudgy, and decadently chocolatey, with that signature crackly top and gooey center. Perfectly sized for little hands, snack-time negotiations, and tiny chocolate monsters who don't believe in moderation. Don't worry, big kids can have some too. We don't discriminate against sweet tooths. Sold by the dozen (12 brownie bites).",
+  "price": 10,
+  "link": "https://buy.stripe.com/3cIcMX55g5DzcNe8F2ffy0E"
+ },
+ {
+  "name": "Muffin Mayhem",
+  "sub": "Mini muffins, 12 (choose 1 flavor)",
+  "group": "monster",
+  "desc": "Little muffins, major mischief. These mini sourdough muffins are soft, fluffy, and packed with homemade goodness in every bite. Perfect for breakfast on the run, lunchbox surprises, snack attacks, or tiny hands that seem to be hungry approximately every 4.7 minutes. Choose your flavor and let the muffin madness begin! Choose one flavor per dozen: Chocolate Chip, Cinnamon, or Blueberry. Sold by the dozen (12 mini muffins).",
+  "price": 12,
+  "link": "https://buy.stripe.com/28E8wHfJU9TP28A7AYffy0F"
+ },
+ {
+  "name": "Cake Gremlins",
+  "sub": "Cake pops, 2 pack",
+  "group": "monster",
+  "desc": "Tiny treats. Maximum trouble. These bite-sized cake pops are bursting with birthday cake flavor, made with soft, sweet vanilla cake loaded with colorful sprinkles, then dipped in a smooth, sweet candy coating. It's basically a birthday party on a stick, minus the cleanup and questionable party games. Perfect for little celebrations, snack-time surprises, or satisfying a sweet tooth that's bigger than its owner. Quantity 2 cake pops. 6 cake pop pack option available.",
+  "price": 5,
+  "link": "https://buy.stripe.com/28E00bcxI7LHcNe9J6ffy0G"
+ },
+ {
+  "name": "Cake Gremlins",
+  "sub": "Cake pops, 6 pack",
+  "group": "monster",
+  "desc": "Tiny treats. Maximum trouble. These bite-sized cake pops are bursting with birthday cake flavor, made with soft, sweet vanilla cake loaded with colorful sprinkles, then dipped in a smooth, sweet candy coating. It's basically a birthday party on a stick, minus the cleanup and questionable party games. Perfect for little celebrations, snack-time surprises, or satisfying a sweet tooth that's bigger than its owner. Quantity 6 cake pops. 2 cake pop pack option available.",
+  "price": 10,
+  "link": "https://buy.stripe.com/eVq3cn69k0jf8wY9J6ffy0H"
+ },
+ {
+  "name": "Crispy Critters",
+  "sub": "Rice crispy treats, 4 per order",
+  "group": "monster",
+  "desc": "Snap, crackle, and cause a little chaos! These classic crispy rice treats are made with gooey melted marshmallows, buttery goodness, and plenty of crispy rice cereal for that perfect chewy-meets-crunchy bite. Soft, sweet, sticky, and ridiculously snackable, they're a nostalgic favorite with a Feral twist. Perfect size for little monsters, or big monsters, and anyone who believes marshmallows are a food group. Quantity of 4.",
+  "price": 6,
+  "link": "https://buy.stripe.com/aFa6oz1T46HD00s4oMffy0I"
+ },
+ {
+  "name": "Cereal Killer",
+  "sub": "Monthly cereal bagels, 6",
+  "group": "monster",
+  "desc": "Our monthly cereal offering. Six of our delicious sourdough bagels with favorite cereal toppings. A delight for your inner child (and actual children too).",
+  "price": 15,
+  "link": "https://buy.stripe.com/fZuaEP8hsaXT8wY4oMffy05"
+ },
+ {
+  "name": "Monster Mash Box",
+  "sub": "Assorted treats, 6 per box",
+  "group": "monster",
+  "desc": "A little box of big mischief! The Monster Mash Box includes a rotating assortment of 6 treats from our Little Monsters kids' menu. From cookies and brownies to cake pops and other bite-sized goodies, every box is a surprise mix of freshly baked fun. The lineup changes, so there's always something new to gobble up! Six treats. Endless mischief. Zero monster manners required.",
+  "price": 10,
+  "link": "https://buy.stripe.com/aFadR169k6HDaF6dZmffy0J"
+ },
+ {
+  "name": "Build a Monster Cookie Kit",
+  "sub": "Decorate-your-own cookies",
+  "group": "monster",
+  "desc": "Unleash your inner cookie monster! Each kit comes with freshly baked cookies ready to decorate, along with frosting and a fun assortment of toppings to make your own monstrously delicious creations. Perfect for little hands, big imaginations, and a little delicious chaos! No two monsters are alike, and that's exactly how we like it!",
+  "price": 30,
+  "link": "https://buy.stripe.com/dRm14fcxIc1X3cE08wffy0K"
+ },
+ {
+  "name": "Gourd Behavior",
+  "sub": "Pumpkin pie",
+  "group": "pie",
+  "desc": "A little slice of fall with a feral twist! Classic, creamy pumpkin pie filling nestled inside our homemade sourdough pie crust, bringing a subtle tang and deliciously flaky finish to this seasonal favorite. All the cozy pumpkin spice goodness with a little sourdough attitude. Good behavior is overrated. Gourd behavior is encouraged.",
+  "price": 20,
+  "link": "https://buy.stripe.com/14AaEP69kfe98wY6wUffy0L"
+ },
+ {
+  "name": "A Little Jammed Up",
+  "sub": "Mixed berry pie",
+  "group": "pie",
+  "desc": "Things are getting a little jammy! A delicious medley of juicy mixed berries tucked into our homemade sourdough pie crust, baked until golden, flaky, and bursting with berry goodness. Sweet, tangy, and just the right amount of messy, this pie is berry hard to resist! When life gets messy, add more pie.",
+  "price": 24,
+  "link": "https://buy.stripe.com/5kQaEP7do4zv3cEaNaffy0M"
+ },
+ {
+  "name": "Nut Job",
+  "sub": "Pecan pie",
+  "group": "pie",
+  "desc": "We're a little nuts about this one! A rich, buttery, sweet pecan filling loaded with crunchy pecans, all nestled inside our homemade sourdough pie crust. A classic dessert with a golden, flaky twist and plenty of nutty goodness in every bite. Go ahead, act a little nutty. It's pie.",
+  "price": 25,
+  "link": "https://buy.stripe.com/9B6dR10P04zv28A9J6ffy0N"
+ },
+ {
+  "name": "Pie Hard",
+  "sub": "2 pie bundle",
+  "group": "pie",
+  "desc": "Choose from 2 of our delicious pies. Feel free to share, or smash both of them yourself, who are we to judge?",
+  "price": 43,
+  "link": "https://buy.stripe.com/bJeeV59lwd61eVmf3qffy0O"
+ },
+ {
+  "name": "Pie Harder",
+  "sub": "3 pie bundle",
+  "group": "pie",
+  "desc": "Why stop at one or even two, when you can have three? Get your hands on three whole pies at a little sweeter price! Mix and match your favorites or triple down on one variety. Whether you're feeding a crowd, stocking up for the holidays, or just making questionable dessert decisions, this bundle is a whole lot of pie for a little less dough. Three pies. One deliciously bad decision. You're welcome.",
+  "price": 65,
+  "link": "https://buy.stripe.com/aFa7sD2X8aXTbJa4oMffy0P"
+ },
+ {
+  "name": "The Bare Necessities",
+  "sub": "Focaccia, ready for your own charcuterie",
+  "group": "feast",
+  "desc": "All the bread, none of the fuss! A fresh-baked sourdough focaccia infused with olives, garlic, and fragrant fresh rosemary. Golden, fluffy, and packed with savory flavor, this beauty is ready for you to dress up with your own favorite meats, cheeses, fruits, and accompaniments. The perfect blank canvas for your charcuterie masterpiece! We've got the bread. You're in charge of the fancy stuff.",
+  "price": 20,
+  "link": "https://buy.stripe.com/aFacMXbtE2rn5kM7AYffy0Q"
+ },
+ {
+  "name": "The Whole Spread",
+  "sub": "Focaccia with meats, cheeses & fruit",
+  "group": "feast",
+  "desc": "Go big or go hungry! This is the full Feral Feast experience. Our fresh-baked sourdough focaccia loaded with olives, garlic, and fresh rosemary, paired with a delicious assortment of meats, cheeses and dried fruit accompaniments. Beautifully arranged and ready to serve, it's the easiest way to show up looking like you have your life together. Selections vary based on market availability, but quality and generous portions are always part of the deal. We bring the spread. You take all the credit.",
+  "price": 52,
+  "link": "https://buy.stripe.com/00w7sDcxI9TP00saNaffy0R"
+ }
 ];
 /* ---- END EDIT ---- */
 
 (function () {
-  var menus = { bread: document.getElementById('menu-bread'), bagel: document.getElementById('menu-bagel') };
-  var missing = 0;
-  STRIPE_LINKS.forEach(function (it) {
-    if (!it.link) missing++;
-    var card = document.createElement('div');
-    card.className = 'item';
-    card.innerHTML =
-      '<div>' +
-        '<div class="item-top"><h3></h3><span class="price"></span></div>' +
-        '<p class="desc"></p>' +
-      '</div>' +
-      '<div><a class="btn" target="_blank" rel="noopener" style="display:block">Order</a>' +
-      '<p class="notice" aria-live="polite"></p></div>';
-    card.querySelector('h3').textContent = it.name;
-    var price = card.querySelector('.price');
-    if (typeof it.price === 'number') price.textContent = '$' + it.price.toFixed(2); else price.remove();
-    var desc = card.querySelector('.desc');
-    if (it.desc) desc.textContent = it.desc; else desc.remove();
-    var btn = card.querySelector('.btn');
-    var note = card.querySelector('.notice');
-    if (it.link) {
-      btn.href = it.link;
-    } else {
-      btn.href = '#';
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        note.textContent = 'This item is not connected to Stripe yet.';
-      });
-    }
-    menus[it.group || 'bread'].appendChild(card);
+  var sections = document.getElementById('sections');
+  var nav = document.getElementById('nav');
+  GROUPS.forEach(function (g) {
+    var h = document.createElement('h3');
+    h.className = 'group'; h.id = 'menu-' + g[0];
+    h.appendChild(document.createTextNode(g[1]));
+    var small = document.createElement('small'); small.textContent = g[2]; h.appendChild(small);
+    var grid = document.createElement('div'); grid.className = 'menu';
+    sections.appendChild(h); sections.appendChild(grid);
+    var a = document.createElement('a'); a.href = '#menu-' + g[0]; a.textContent = g[1]; nav.appendChild(a);
+    ITEMS.filter(function (it) { return it.group === g[0]; }).forEach(function (it) {
+      var card = document.createElement('div');
+      card.className = 'item';
+      card.innerHTML =
+        '<div>' +
+          '<div class="item-top"><h3></h3><span class="price"></span></div>' +
+          '<p class="itemsub"></p><p class="desc"></p>' +
+        '</div>' +
+        '<a class="btn" style="display:block">Order</a>';
+      card.querySelector('h3').textContent = it.name;
+      var price = card.querySelector('.price');
+      if (typeof it.price === 'number') price.textContent = '$' + it.price.toFixed(0); else price.remove();
+      var sub = card.querySelector('.itemsub');
+      if (it.sub) sub.textContent = it.sub; else sub.remove();
+      card.querySelector('.desc').textContent = it.desc;
+      var btn = card.querySelector('.btn');
+      if (it.link) { btn.href = it.link; btn.target = '_blank'; btn.rel = 'noopener'; }
+      else { btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Not yet available'; btn.addEventListener('click', function (e) { e.preventDefault(); }); }
+      if (it.img) {
+        var im = new Image(); im.className = 'thumb'; im.alt = it.name; im.loading = 'lazy';
+        im.onload = function () { card.insertBefore(im, card.firstChild); };
+        im.src = it.img;
+      }
+      grid.appendChild(card);
+    });
   });
-  if (missing > 0) document.getElementById('setup').hidden = false;
 })();
 </script>
 </body>
